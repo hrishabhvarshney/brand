@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediCiti Multispeciality Hospital - Best Hospital in Medchal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --mediciti-blue: #2d3e8b;
+            --mediciti-gold: #f4c042;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
+        }
+        .bg-mediciti-blue { background-color: var(--mediciti-blue); }
+        .text-mediciti-blue { color: var(--mediciti-blue); }
+        .bg-mediciti-gold { background-color: var(--mediciti-gold); }
+        .text-mediciti-gold { color: var(--mediciti-gold); }
+        
+        .hero-banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)), url('https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            min-height: 650px;
+        }
+
+        /* Highlight Scroll Container for Doctors */
+        .doctor-scroll-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+            gap: 1.5rem;
+            padding: 1rem 0.5rem 2.5rem 0.5rem;
+        }
+        .doctor-scroll-container::-webkit-scrollbar { display: none; }
+        
+        .doctor-card {
+            min-width: 320px;
+            border-bottom: 6px solid var(--mediciti-gold);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .doctor-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Detail Highlighting Animation */
+        .service-card {
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+        .service-card:hover {
+            background-color: white;
+            box-shadow: 0 20px 25px -5px rgba(45, 62, 139, 0.1);
+            transform: scale(1.02);
+        }
+        .service-card.active {
+            border: 2px solid var(--mediciti-gold);
+            background-color: #fffdf5;
+        }
+
+        .sticky-cta {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: none;
+        }
+        @media (max-width: 768px) {
+            .sticky-cta { display: flex; }
+        }
+
+        /* Pulse for highlight details */
+        .highlight-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--mediciti-gold);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(244, 192, 66, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(244, 192, 66, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(244, 192, 66, 0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-gray-800">
+
+    <!-- Top Bar -->
+    <div class="bg-mediciti-blue text-white py-2.5 text-[11px] font-black uppercase tracking-[0.2em] text-center border-b border-white/10">
+        <i class="fas fa-certificate text-mediciti-gold mr-2"></i> NABH Compliant Infrastructure | Ethical Medical Practices | Medchal, HYD
+    </div>
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="flex flex-col">
+                    <div class="flex items-center gap-1">
+                        <span class="text-2xl font-black text-mediciti-blue leading-none">MediCiti</span>
+                        <div class="flex flex-col">
+                            <div class="w-6 h-1.5 bg-mediciti-gold"></div>
+                            <div class="w-6 h-1.5 bg-mediciti-blue mt-0.5"></div>
+                        </div>
+                    </div>
+                    <span class="text-gray-500 text-[9px] font-black uppercase tracking-[0.4em]">Multispeciality Hospital</span>
+                </div>
+            </div>
+            
+            <div class="hidden lg:flex space-x-8 font-black text-mediciti-blue uppercase text-[11px] tracking-widest">
+                <a href="#specialities" class="hover:text-mediciti-gold transition border-b-2 border-transparent hover:border-mediciti-gold pb-1">Specialities</a>
+                <a href="#specialists" class="hover:text-mediciti-gold transition border-b-2 border-transparent hover:border-mediciti-gold pb-1">Our Doctors</a>
+                <a href="#why-choose" class="hover:text-mediciti-gold transition border-b-2 border-transparent hover:border-mediciti-gold pb-1">Why Us</a>
+            </div>
+
+            <a href="tel:+918499991201" class="bg-mediciti-blue text-white px-8 py-3 rounded-full font-black hover:bg-mediciti-gold hover:text-mediciti-blue transition flex items-center gap-3 text-xs shadow-xl">
+                <i class="fas fa-phone-alt animate-bounce"></i> +91 84999 91201
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero-banner flex items-center py-16 relative overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                
+                <div class="lg:w-3/5 text-white z-10">
+                    <div class="inline-flex items-center bg-white/10 backdrop-blur-md px-4 py-2 rounded-full border border-white/20 mb-6">
+                        <span class="highlight-dot"></span>
+                        <span class="text-xs font-black uppercase tracking-widest">Medchal's Leading Healthcare Destination</span>
+                    </div>
+                    <h1 class="text-5xl md:text-7xl font-black mb-8 leading-[1.1] tracking-tighter">
+                        Trust the <span class="text-mediciti-gold italic">Experts</span><br>
+                        in Multi-Speciality Care
+                    </h1>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+                        <div class="bg-white/5 border border-white/10 p-4 rounded-2xl flex items-center gap-4 hover:bg-white/10 transition cursor-default">
+                            <i class="fas fa-star text-3xl text-mediciti-gold"></i>
+                            <div>
+                                <p class="text-2xl font-black leading-none">4.8/5</p>
+                                <p class="text-[10px] uppercase font-bold text-gray-300 tracking-widest">Google Rating</p>
+                            </div>
+                        </div>
+                        <div class="bg-white/5 border border-white/10 p-4 rounded-2xl flex items-center gap-4 hover:bg-white/10 transition cursor-default">
+                            <i class="fas fa-indian-rupee-sign text-3xl text-mediciti-gold"></i>
+                            <div>
+                                <p class="text-2xl font-black leading-none">₹500</p>
+                                <p class="text-[10px] uppercase font-bold text-gray-300 tracking-widest">Consultation Starts</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-4">
+                        <div class="bg-mediciti-gold/20 text-mediciti-gold px-4 py-2 rounded-lg border border-mediciti-gold/30 text-[10px] font-black uppercase tracking-widest">24/7 Emergency</div>
+                        <div class="bg-mediciti-gold/20 text-mediciti-gold px-4 py-2 rounded-lg border border-mediciti-gold/30 text-[10px] font-black uppercase tracking-widest">ICCU/NICU Facilities</div>
+                    </div>
+                </div>
+
+                <div class="lg:w-[400px] w-full z-10">
+                    <div class="bg-white p-10 rounded-[2rem] shadow-[0_35px_60px_-15px_rgba(0,0,0,0.5)] border-t-[12px] border-mediciti-blue">
+                        <div class="text-center mb-8">
+                            <h3 class="text-mediciti-blue text-3xl font-black uppercase tracking-tighter">Instant Booking</h3>
+                            <p class="text-gray-400 text-xs font-bold">Skip the queue, book online now.</p>
+                        </div>
+                        <form class="space-y-4">
+                            <div class="relative">
+                                <i class="fas fa-user absolute left-4 top-1/2 -translate-y-1/2 text-gray-300"></i>
+                                <input type="text" placeholder="Full Name*" class="w-full pl-12 pr-4 py-4 rounded-xl border border-gray-100 bg-slate-50 focus:bg-white focus:border-mediciti-blue outline-none font-medium transition" required>
+                            </div>
+                            <div class="relative">
+                                <i class="fab fa-whatsapp absolute left-4 top-1/2 -translate-y-1/2 text-gray-300"></i>
+                                <input type="tel" placeholder="WhatsApp Number*" class="w-full pl-12 pr-4 py-4 rounded-xl border border-gray-100 bg-slate-50 focus:bg-white focus:border-mediciti-blue outline-none font-medium transition" required>
+                            </div>
+                            <div class="relative">
+                                <i class="fas fa-stethoscope absolute left-4 top-1/2 -translate-y-1/2 text-gray-300"></i>
+                                <select class="w-full pl-12 pr-4 py-4 rounded-xl border border-gray-100 bg-slate-50 focus:bg-white focus:border-mediciti-blue outline-none font-black text-xs uppercase transition appearance-none">
+                                    <option>Select Speciality</option>
+                                    <option>Cardiology (Heart)</option>
+                                    <option>Neurology (Brain)</option>
+                                    <option>Orthopaedics (Bone)</option>
+                                    <option>ENT Surgery</option>
+                                    <option>Gynaecology</option>
+                                </select>
+                            </div>
+                            <button class="w-full bg-mediciti-blue text-white font-black py-5 rounded-2xl hover:bg-mediciti-gold hover:text-mediciti-blue transition transform hover:scale-[1.02] shadow-xl uppercase tracking-[0.2em] text-xs mt-4">
+                                Confirm Consultation
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <!-- Decorative bg -->
+        <div class="absolute bottom-0 right-0 w-1/2 h-1/2 bg-gradient-to-t from-mediciti-gold/5 to-transparent rounded-full blur-3xl"></div>
+    </header>
+
+    <!-- Services Highlight Section -->
+    <section id="specialities" class="py-24 relative">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+                <div class="md:w-1/2">
+                    <span class="text-mediciti-gold font-black uppercase tracking-[0.4em] text-[10px] mb-3 block">Expertise that Matters</span>
+                    <h2 class="text-5xl font-black text-mediciti-blue leading-none">Complete <br><span class="text-gray-400">Medical Services</span></h2>
+                </div>
+                <div class="md:w-1/3 p-6 bg-white rounded-2xl border-l-8 border-mediciti-gold shadow-sm">
+                    <p class="text-sm text-gray-500 font-bold italic leading-relaxed">"We bridge the gap between quality healthcare and accessibility in Medchal."</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Highlight Detail Card: Cardiology -->
+                <div onclick="document.getElementById('service-details').scrollIntoView({behavior:'smooth'})" class="service-card group bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                    <div class="w-14 h-14 bg-red-50 text-red-600 flex items-center justify-center rounded-2xl mb-6 group-hover:bg-red-600 group-hover:text-white transition-all duration-300">
+                        <i class="fas fa-heartbeat text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-mediciti-blue mb-4">Cardiology</h3>
+                    <p class="text-gray-500 text-xs font-bold leading-relaxed mb-6">Preventive Heart Care, Stent Procedures & Failure Management.</p>
+                    <div class="flex items-center text-mediciti-gold font-black text-[10px] uppercase tracking-widest">
+                        View Details <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Highlight Detail Card: Neuro -->
+                <div onclick="document.getElementById('service-details').scrollIntoView({behavior:'smooth'})" class="service-card group bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 flex items-center justify-center rounded-2xl mb-6 group-hover:bg-blue-600 group-hover:text-white transition-all duration-300">
+                        <i class="fas fa-brain text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-mediciti-blue mb-4">Neurology</h3>
+                    <p class="text-gray-500 text-xs font-bold leading-relaxed mb-6">Stroke Management, Epilepsy Care & Neuro Diagnostics (EEG/MRI).</p>
+                    <div class="flex items-center text-mediciti-gold font-black text-[10px] uppercase tracking-widest">
+                        View Details <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Highlight Detail Card: Ortho -->
+                <div onclick="document.getElementById('service-details').scrollIntoView({behavior:'smooth'})" class="service-card group bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                    <div class="w-14 h-14 bg-orange-50 text-orange-600 flex items-center justify-center rounded-2xl mb-6 group-hover:bg-orange-600 group-hover:text-white transition-all duration-300">
+                        <i class="fas fa-bone text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-mediciti-blue mb-4">Orthopaedics</h3>
+                    <p class="text-gray-500 text-xs font-bold leading-relaxed mb-6">Trauma Surgery, Joint Replacements & Spine Care Experts.</p>
+                    <div class="flex items-center text-mediciti-gold font-black text-[10px] uppercase tracking-widest">
+                        View Details <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition"></i>
+                    </div>
+                </div>
+
+                <!-- Highlight Detail Card: Gynaec -->
+                <div onclick="document.getElementById('service-details').scrollIntoView({behavior:'smooth'})" class="service-card group bg-white p-8 rounded-3xl shadow-sm border border-gray-100">
+                    <div class="w-14 h-14 bg-pink-50 text-pink-600 flex items-center justify-center rounded-2xl mb-6 group-hover:bg-pink-600 group-hover:text-white transition-all duration-300">
+                        <i class="fas fa-venus text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-black text-mediciti-blue mb-4">Gynaecology</h3>
+                    <p class="text-gray-500 text-xs font-bold leading-relaxed mb-6">High-Risk Pregnancy, Normal/C-Section & PCOS Management.</p>
+                    <div class="flex items-center text-mediciti-gold font-black text-[10px] uppercase tracking-widest">
+                        View Details <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Scroll Panel for Highlighted Info -->
+            <div id="service-details" class="mt-20 bg-mediciti-blue rounded-[3rem] p-8 md:p-16 text-white overflow-hidden relative">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <h4 class="text-mediciti-gold font-black text-3xl mb-8 flex items-center gap-4">
+                            <span class="w-10 h-1 bg-mediciti-gold"></span> Advanced Cardiology Unit
+                        </h4>
+                        <p class="text-blue-100 text-lg mb-8 leading-relaxed font-medium">
+                            Our cardiology department isn't just a clinic; it's a full-spectrum cardiac response center. Supported by ICCU, AMCU, SICU, PICU & NICU, we ensure no second is wasted.
+                        </p>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="border-l-2 border-mediciti-gold pl-4 py-2">
+                                <h5 class="text-mediciti-gold font-black text-xs uppercase mb-1">Diagnostics</h5>
+                                <p class="text-xs font-bold">2D Echo, TMT, Holter Monitoring</p>
+                            </div>
+                            <div class="border-l-2 border-mediciti-gold pl-4 py-2">
+                                <h5 class="text-mediciti-gold font-black text-xs uppercase mb-1">Emergency</h5>
+                                <p class="text-xs font-bold">24/7 Heart Attack Response</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <img src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=1000" class="rounded-3xl shadow-2xl grayscale group-hover:grayscale-0 transition duration-700" alt="Hospital Tech">
+                        <div class="absolute -bottom-6 -left-6 bg-mediciti-gold p-6 rounded-2xl text-mediciti-blue">
+                            <p class="text-2xl font-black italic">100%</p>
+                            <p class="text-[9px] font-black uppercase tracking-widest">Ethical Care Protocol</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Doctors Scroll Highlight -->
+    <section id="specialists" class="py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-5xl font-black text-mediciti-blue tracking-tighter mb-4">Our Elite <span class="text-mediciti-gold underline decoration-4 underline-offset-8">Medical Panel</span></h2>
+                <p class="text-gray-400 font-bold uppercase text-[10px] tracking-[0.5em]">Senior Consultants Available Mon-Sat</p>
+            </div>
+
+            <div class="doctor-scroll-container">
+                <!-- Dr. Adarsh -->
+                <div class="doctor-card bg-white p-8 rounded-3xl shadow-sm border border-gray-50 flex flex-col justify-between">
+                    <div>
+                        <div class="relative mb-8">
+                            <img src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&q=80&w=400" class="w-full h-56 object-cover rounded-2xl shadow-inner grayscale hover:grayscale-0 transition duration-500" alt="Dr. Adarsh">
+                            <div class="absolute -bottom-4 right-4 bg-mediciti-blue text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase shadow-lg">Neurology</div>
+                        </div>
+                        <h3 class="text-2xl font-black text-mediciti-blue mb-1">Dr. A. Adarsh</h3>
+                        <p class="text-mediciti-gold font-black text-xs uppercase tracking-widest mb-4">MBBS, MD (Gen. Med & Neuro)</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-xs font-bold text-gray-500"><i class="fas fa-award text-mediciti-gold mr-3"></i> 12+ Years Experience</li>
+                            <li class="flex items-center text-xs font-bold text-gray-500"><i class="fas fa-clock text-mediciti-gold mr-3"></i> 10:00 AM – 5:00 PM</li>
+                        </ul>
+                    </div>
+                    <button class="w-full py-4 bg-slate-50 text-mediciti-blue rounded-xl font-black hover:bg-mediciti-blue hover:text-white transition uppercase text-[10px] tracking-widest">Check Slot Availability</button>
+                </div>
+
+                <!-- Dr. Sonia -->
+                <div class="doctor-card bg-white p-8 rounded-3xl shadow-sm border border-gray-50 flex flex-col justify-between">
+                    <div>
+                        <div class="relative mb-8">
+                            <img src="https://images.unsplash.com/photo-1559839734-2b71f15367ef?auto=format&fit=crop&q=80&w=400" class="w-full h-56 object-cover rounded-2xl shadow-inner grayscale hover:grayscale-0 transition duration-500" alt="Dr. Sonia">
+                            <div class="absolute -bottom-4 right-4 bg-mediciti-blue text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase shadow-lg">Gynaecology</div>
+                        </div>
+                        <h3 class="text-2xl font-black text-mediciti-blue mb-1">Dr. Sonia Reddy</h3>
+                        <p class="text-mediciti-gold font-black text-xs uppercase tracking-widest mb-4">MBBS, MS (Obs & Gyn)</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-xs font-bold text-gray-500"><i class="fas fa-award text-mediciti-gold mr-3"></i> 11+ Years Experience</li>
+                            <li class="flex items-center text-xs font-bold text-gray-500"><i class="fas fa-clock text-mediciti-gold mr-3"></i> 10:00 AM – 4:00 PM</li>
+                        </ul>
+                    </div>
+                    <button class="w-full py-4 bg-slate-50 text-mediciti-blue rounded-xl font-black hover:bg-mediciti-blue hover:text-white transition uppercase text-[10px] tracking-widest">Check Slot Availability</button>
+                </div>
+
+                <!-- Dr. K J Reddy -->
+                <div class="doctor-card bg-white p-8 rounded-3xl shadow-sm border border-gray-50 flex flex-col justify-between">
+                    <div>
+                        <div class="relative mb-8">
+                            <img src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&q=80&w=400" class="w-full h-56 object-cover rounded-2xl shadow-inner grayscale hover:grayscale-0 transition duration-500" alt="Dr. KJ Reddy">
+                            <div class="absolute -bottom-4 right-4 bg-mediciti-blue text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase shadow-lg">Cardiology</div>
+                        </div>
+                        <h3 class="text-2xl font-black text-mediciti-blue mb-1">Dr. K J Reddy</h3>
+                        <p class="text-mediciti-gold font-black text-xs uppercase tracking-widest mb-4">MBBS, MD, DM (Cardiology)</p>
+                        <ul class="space-y-2 mb-6">
+                            <li class="flex items-center text-xs font-bold text-gray-500"><i class="fas fa-award text-mediciti-gold mr-3"></i> 20+ Years Experience</li>
+                            <li class="flex items-center text-xs font-bold text-gray-500"><i class="fas fa-clock text-mediciti-gold mr-3"></i> 10:00 AM – 5:00 PM</li>
+                        </ul>
+                    </div>
+                    <button class="w-full py-4 bg-slate-50 text-mediciti-blue rounded-xl font-black hover:bg-mediciti-blue hover:text-white transition uppercase text-[10px] tracking-widest">Check Slot Availability</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlighted Benefits Grid -->
+    <section id="why-choose" class="py-24 bg-slate-900 text-white overflow-hidden">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col items-center mb-20">
+                <h2 class="text-5xl font-black text-center mb-6 tracking-tighter">Why Medchal Prefers <span class="text-mediciti-gold">MediCiti</span></h2>
+                <div class="w-32 h-2 bg-mediciti-gold rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white/5 border border-white/10 p-10 rounded-3xl hover:bg-white/10 transition group">
+                    <div class="mb-6 text-mediciti-gold text-4xl group-hover:scale-110 transition duration-300"><i class="fas fa-user-shield"></i></div>
+                    <h4 class="text-xl font-black mb-4 uppercase tracking-widest text-mediciti-gold">Ethical Care</h4>
+                    <p class="text-xs text-blue-100 font-bold leading-relaxed">No unnecessary tests. Only evidence-based medicine driven by patient well-being.</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 p-10 rounded-3xl hover:bg-white/10 transition group">
+                    <div class="mb-6 text-mediciti-gold text-4xl group-hover:scale-110 transition duration-300"><i class="fas fa-microscope"></i></div>
+                    <h4 class="text-xl font-black mb-4 uppercase tracking-widest text-mediciti-gold">In-House Labs</h4>
+                    <p class="text-xs text-blue-100 font-bold leading-relaxed">Get results in hours, not days. Fully automated diagnostic center under one roof.</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 p-10 rounded-3xl hover:bg-white/10 transition group">
+                    <div class="mb-6 text-mediciti-gold text-4xl group-hover:scale-110 transition duration-300"><i class="fas fa-clock"></i></div>
+                    <h4 class="text-xl font-black mb-4 uppercase tracking-widest text-mediciti-gold">24/7 Response</h4>
+                    <p class="text-xs text-blue-100 font-bold leading-relaxed">Round-the-clock emergency medical officers and life-saving critical care units.</p>
+                </div>
+                <div class="bg-white/5 border border-white/10 p-10 rounded-3xl hover:bg-white/10 transition group">
+                    <div class="mb-6 text-mediciti-gold text-4xl group-hover:scale-110 transition duration-300"><i class="fas fa-handshake"></i></div>
+                    <h4 class="text-xl font-black mb-4 uppercase tracking-widest text-mediciti-gold">Transparency</h4>
+                    <p class="text-xs text-blue-100 font-bold leading-relaxed">Clear communication about surgery costs, risks, and recovery paths.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white pt-24 pb-32 lg:pb-12 border-t border-gray-100 relative">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <div class="md:col-span-1">
+                    <div class="flex items-center gap-1 mb-8">
+                        <span class="text-3xl font-black text-mediciti-blue leading-none">MediCiti</span>
+                        <div class="flex flex-col">
+                            <div class="w-6 h-1.5 bg-mediciti-gold"></div>
+                            <div class="w-6 h-1.5 bg-mediciti-blue mt-0.5"></div>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-400 font-bold leading-loose uppercase tracking-widest">Medchal’s Multi-Speciality Standard in Quality Health.</p>
+                </div>
+                
+                <div class="md:col-span-1">
+                    <h4 class="text-mediciti-blue font-black uppercase text-sm mb-6 tracking-widest">Quick Links</h4>
+                    <ul class="space-y-4 text-[10px] font-black uppercase tracking-widest text-gray-400">
+                        <li><a href="#specialities" class="hover:text-mediciti-gold transition">Our Specialities</a></li>
+                        <li><a href="#specialists" class="hover:text-mediciti-gold transition">Meet Our Doctors</a></li>
+                        <li><a href="#" class="hover:text-mediciti-gold transition">Gallery & Labs</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-2">
+                    <h4 class="text-mediciti-blue font-black uppercase text-sm mb-6 tracking-widest">Connect with Us</h4>
+                    <div class="flex flex-col md:flex-row gap-8">
+                        <div class="flex gap-4 items-start">
+                            <i class="fas fa-map-marker-alt text-mediciti-gold text-xl"></i>
+                            <p class="text-[10px] font-black text-gray-400 uppercase leading-loose tracking-widest">
+                                13-254, NH 44, opp. Asian Mukund Theatre,<br> Medchal, Secunderabad, Telangana 501401
+                            </p>
+                        </div>
+                        <div class="flex gap-4 items-start">
+                            <i class="fas fa-phone-alt text-mediciti-gold text-xl"></i>
+                            <p class="text-lg font-black text-mediciti-blue leading-none tracking-tighter">
+                                +91 84999 91201
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-20 pt-10 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center gap-6">
+                <p class="text-[9px] font-black text-gray-300 uppercase tracking-[0.5em]">&copy; 2024 MediCiti multispeciality Hospitals. All Rights Reserved.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-slate-50 rounded-full flex items-center justify-center text-mediciti-blue hover:bg-mediciti-gold transition"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="w-10 h-10 bg-slate-50 rounded-full flex items-center justify-center text-mediciti-blue hover:bg-mediciti-gold transition"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Bottom Gold Accent -->
+        <div class="absolute bottom-0 left-0 w-full h-2 bg-mediciti-gold"></div>
+    </footer>
+
+    <!-- Mobile Sticky CTA -->
+    <div class="sticky-cta flex shadow-[0_-10px_30px_rgba(0,0,0,0.1)]">
+        <a href="tel:+918499991201" class="w-1/2 bg-mediciti-blue text-white py-5 font-black flex items-center justify-center gap-3 text-[10px] uppercase tracking-widest">
+            <i class="fas fa-phone-alt text-mediciti-gold"></i> Direct Call
+        </a>
+        <a href="#specialities" class="w-1/2 bg-mediciti-gold text-mediciti-blue py-5 font-black flex items-center justify-center gap-3 text-[10px] uppercase tracking-widest">
+            <i class="fas fa-calendar-check"></i> Book Online
+        </a>
+    </div>
+
+</body>
+</html>
